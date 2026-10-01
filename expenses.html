@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense History | Student Expense Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                ₹
+            </div>
+
+            <div>
+
+                <h2>
+                    Expense
+                </h2>
+
+                <span>
+                    Manager
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html">
+                📊 Dashboard
+            </a>
+
+            <a href="add_expenses.html">
+                ➕ Add Expense
+            </a>
+
+            <a href="expenses.html" class="active">
+                📋 Expense History
+            </a>
+
+            <a href="contact.html">
+                ✉️ Contact Us
+            </a>
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html" id="logoutLink">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="dashboard-main">
+
+
+        <!-- =====================================
+             HEADER
+        ====================================== -->
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <p>
+                    Student Expense Management
+                </p>
+
+                <h1>
+                    Expense History
+                </h1>
+
+                <span>
+                    View and manage your recorded expenses.
+                </span>
+
+            </div>
+
+
+            <a
+                href="add_expenses.html"
+                class="dashboard-add-btn"
+            >
+                + Add Expense
+            </a>
+
+        </div>
+
+
+
+        <!-- =====================================
+             SUMMARY CARDS
+        ====================================== -->
+
+        <div class="dashboard-cards history-summary">
+
+
+            <!-- TOTAL EXPENSES -->
+
+            <div class="dashboard-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon blue">
+                        ₹
+                    </div>
+
+                    <span class="card-label">
+                        TOTAL EXPENSES
+                    </span>
+
+                </div>
+
+
+                <h2 id="totalExpenses">
+                    ₹0
+                </h2>
+
+
+                <p>
+                    Total spending recorded
+                </p>
+
+            </div>
+
+
+
+            <!-- COMPLETED -->
+
+            <div class="dashboard-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon green">
+                        ✓
+                    </div>
+
+                    <span class="card-label">
+                        COMPLETED
+                    </span>
+
+                </div>
+
+
+                <h2 id="completedCount">
+                    0
+                </h2>
+
+
+                <p>
+                    Expenses recorded
+                </p>
+
+            </div>
+
+
+
+            <!-- PENDING -->
+
+            <div class="dashboard-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon orange">
+                        ⏳
+                    </div>
+
+                    <span class="card-label">
+                        PENDING
+                    </span>
+
+                </div>
+
+
+                <h2 id="pendingCount">
+                    0
+                </h2>
+
+
+                <p>
+                    No pending status field
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             EXPENSE HISTORY
+        ====================================== -->
+
+        <div class="dashboard-box expense-history-box">
+
+
+            <!-- BOX HEADER -->
+
+            <div class="box-header">
+
+                <div>
+
+                    <h2>
+                        Recent Expenses
+                    </h2>
+
+                    <p>
+                        View your recorded expenses
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 LOADING
+            ================================== -->
+
+            <div id="loadingMessage">
+
+                <p>
+                    Loading expenses...
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================
+                 EMPTY MESSAGE
+            ================================== -->
+
+            <div
+                id="emptyMessage"
+                style="display: none;"
+            >
+
+                <p>
+                    No expenses found.
+                </p>
+
+                <a href="add_expenses.html">
+                    Add your first expense
+                </a>
+
+            </div>
+
+
+
+            <!-- =================================
+                 EXPENSE TABLE
+            ================================== -->
+
+            <div
+                class="expense-table-wrapper"
+                id="expenseTableWrapper"
+                style="display: none;"
+            >
+
+                <table class="expense-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                DATE
+                            </th>
+
+                            <th>
+                                CATEGORY
+                            </th>
+
+                            <th>
+                                DESCRIPTION
+                            </th>
+
+                            <th>
+                                AMOUNT
+                            </th>
+
+                            <th>
+                                ACTION
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="expenseTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+
+            <!-- =================================
+                 TIP
+            ================================== -->
+
+            <div class="expense-tip">
+
+                💡
+
+                <strong>
+                    Tip:
+                </strong>
+
+                Regularly checking your expense history
+                can help you understand your spending
+                habits and stay within your budget.
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer class="dashboard-footer">
+
+            © 2026 Student Expense Management System
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* ========================================
+           GET USER ID
+        ======================================== */
+
+        const userId =
+            localStorage.getItem("userId");
+
+
+        /* ========================================
+           CHECK LOGIN
+        ======================================== */
+
+        if (!userId) {
+
+            alert("Please login first.");
+
+            window.location.href =
+                "index.html";
+
+        }
+
+
+
+        /* ========================================
+           FORMAT MONEY
+        ======================================== */
+
+        function formatMoney(amount) {
+
+            return "₹" +
+                Number(amount || 0).toLocaleString(
+                    "en-IN",
+                    {
+                        minimumFractionDigits: 0,
+                        maximumFractionDigits: 2
+                    }
+                );
+
+        }
+
+
+
+        /* ========================================
+           FORMAT DATE
+        ======================================== */
+
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+
+                return "";
+
+            }
+
+
+            const dateString =
+                String(dateValue).substring(0, 10);
+
+
+            const parts =
+                dateString.split("-");
+
+
+            if (parts.length !== 3) {
+
+                return dateValue;
+
+            }
+
+
+            const year =
+                Number(parts[0]);
+
+            const month =
+                Number(parts[1]);
+
+            const day =
+                Number(parts[2]);
+
+
+            const date =
+                new Date(
+                    year,
+                    month - 1,
+                    day
+                );
+
+
+            return date.toLocaleDateString(
+                "en-IN",
+                {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }
+            );
+
+        }
+
+
+
+        /* ========================================
+           CATEGORY ICON
+        ======================================== */
+
+        function getCategoryIcon(category) {
+
+            const name =
+                String(category || "")
+                    .toLowerCase();
+
+
+            if (name.includes("food")) {
+
+                return "🍔";
+
+            }
+
+
+            if (name.includes("travel")) {
+
+                return "🚌";
+
+            }
+
+
+            if (name.includes("education")) {
+
+                return "📚";
+
+            }
+
+
+            if (name.includes("shopping")) {
+
+                return "🛍️";
+
+            }
+
+
+            if (name.includes("entertainment")) {
+
+                return "🎬";
+
+            }
+
+
+            if (
+                name.includes("health") ||
+                name.includes("medical")
+            ) {
+
+                return "💊";
+
+            }
+
+
+            if (name.includes("bill")) {
+
+                return "🧾";
+
+            }
+
+
+            if (name.includes("rent")) {
+
+                return "🏠";
+
+            }
+
+
+            return "💰";
+
+        }
+
+
+
+        /* ========================================
+           ESCAPE HTML
+        ======================================== */
+
+        function escapeHtml(value) {
+
+            if (
+                value === null ||
+                value === undefined
+            ) {
+
+                return "";
+
+            }
+
+
+            return String(value)
+
+                .replace(/&/g, "&amp;")
+
+                .replace(/</g, "&lt;")
+
+                .replace(/>/g, "&gt;")
+
+                .replace(/"/g, "&quot;")
+
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+
+        /* ========================================
+           LOAD EXPENSES
+        ======================================== */
+
+        async function loadExpenses() {
+
+            try {
+
+
+                console.log(
+                    "Loading expenses for user:",
+                    userId
+                );
+
+
+                /* --------------------------------
+                   CALL BACKEND
+                --------------------------------- */
+
+                const response =
+                    await fetch(
+                        `/api/expenses?user_id=${userId}`
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                console.log(
+                    "Expenses API response:",
+                    data
+                );
+
+
+                /* --------------------------------
+                   CHECK RESPONSE
+                --------------------------------- */
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "Unable to load expenses."
+                    );
+
+                }
+
+
+
+                /* =================================
+                   MAKE SURE DATA IS ARRAY
+                ================================= */
+
+                const expenses =
+                    Array.isArray(data)
+                        ? data
+                        : data.expenses || [];
+
+
+
+                /* =================================
+                   CALCULATE TOTAL
+                ================================= */
+
+                let total = 0;
+
+
+                expenses.forEach(
+                    function (expense) {
+
+                        total +=
+                            Number(
+                                expense.amount || 0
+                            );
+
+                    }
+                );
+
+
+
+                /* =================================
+                   UPDATE TOTAL
+                ================================= */
+
+                document.getElementById(
+                    "totalExpenses"
+                ).textContent =
+                    formatMoney(total);
+
+
+
+                /* =================================
+                   UPDATE COMPLETED
+                   
+                   IMPORTANT:
+                   Your database currently does
+                   NOT have a status column.
+                   
+                   Therefore every saved expense
+                   is treated as a recorded/completed
+                   expense for this card.
+                ================================= */
+
+                document.getElementById(
+                    "completedCount"
+                ).textContent =
+                    expenses.length;
+
+
+
+                /* =================================
+                   UPDATE PENDING
+                   
+                   There is no status column in
+                   your current database, so this
+                   must remain 0.
+                ================================= */
+
+                document.getElementById(
+                    "pendingCount"
+                ).textContent =
+                    "0";
+
+
+
+                /* =================================
+                   TABLE ELEMENTS
+                ================================= */
+
+                const loadingMessage =
+                    document.getElementById(
+                        "loadingMessage"
+                    );
+
+
+                const emptyMessage =
+                    document.getElementById(
+                        "emptyMessage"
+                    );
+
+
+                const tableWrapper =
+                    document.getElementById(
+                        "expenseTableWrapper"
+                    );
+
+
+                const tableBody =
+                    document.getElementById(
+                        "expenseTableBody"
+                    );
+
+
+
+                /* =================================
+                   STOP LOADING
+                ================================= */
+
+                loadingMessage.style.display =
+                    "none";
+
+
+
+                /* =================================
+                   NO EXPENSES
+                ================================= */
+
+                if (expenses.length === 0) {
+
+                    emptyMessage.style.display =
+                        "block";
+
+                    tableWrapper.style.display =
+                        "none";
+
+                    return;
+
+                }
+
+
+
+                /* =================================
+                   SHOW TABLE
+                ================================= */
+
+                emptyMessage.style.display =
+                    "none";
+
+                tableWrapper.style.display =
+                    "block";
+
+
+                tableBody.innerHTML = "";
+
+
+
+                /* =================================
+                   CREATE TABLE ROWS
+                ================================= */
+
+                expenses.forEach(
+                    function (expense) {
+
+
+                        const row =
+                            document.createElement(
+                                "tr"
+                            );
+
+
+                        const category =
+                            escapeHtml(
+                                expense.category ||
+                                "Other"
+                            );
+
+
+                        const description =
+                            expense.description &&
+                            String(
+                                expense.description
+                            ).trim() !== ""
+
+                                ? escapeHtml(
+                                    expense.description
+                                  )
+
+                                : category;
+
+
+
+                        row.innerHTML = `
+
+                            <td>
+
+                                ${formatDate(
+                                    expense.expense_date
+                                )}
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="history-category">
+
+                                    <span class="history-icon">
+
+                                        ${getCategoryIcon(
+                                            expense.category
+                                        )}
+
+                                    </span>
+
+                                    <strong>
+                                        ${category}
+                                    </strong>
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                ${description}
+
+                            </td>
+
+
+                            <td>
+
+                                <strong>
+                                    ${formatMoney(
+                                        expense.amount
+                                    )}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+
+                                <button
+                                    class="edit-expense-btn"
+                                    onclick="editExpense(${expense.id})"
+                                >
+                                    ✏️ Edit
+                                </button>
+
+
+                                <button
+                                    class="delete-expense-btn"
+                                    onclick="deleteExpense(${expense.id})"
+                                >
+                                    🗑️ Delete
+                                </button>
+
+                            </td>
+
+                        `;
+
+
+                        tableBody.appendChild(
+                            row
+                        );
+
+
+                    }
+                );
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "Expense history error:",
+                    error
+                );
+
+
+                document.getElementById(
+                    "loadingMessage"
+                ).innerHTML = `
+
+                    <p>
+                        Unable to load expenses.
+                        Please make sure the server is running.
+                    </p>
+
+                `;
+
+            }
+
+        }
+
+
+
+        /* ========================================
+           EDIT EXPENSE
+        ======================================== */
+
+        async function editExpense(expenseId) {
+
+
+            /*
+             * First get all expenses so that
+             * we can find the selected expense.
+             */
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        `/api/expenses?user_id=${userId}`
+                    );
+
+
+                const expenses =
+                    await response.json();
+
+
+                const expense =
+                    expenses.find(
+                        function (item) {
+
+                            return Number(item.id) ===
+                                Number(expenseId);
+
+                        }
+                    );
+
+
+                if (!expense) {
+
+                    alert(
+                        "Expense not found."
+                    );
+
+                    return;
+
+                }
+
+
+
+                /* --------------------------------
+                   ASK NEW VALUES
+                --------------------------------- */
+
+                const newAmount =
+                    prompt(
+                        "Enter new amount:",
+                        expense.amount
+                    );
+
+
+                if (newAmount === null) {
+
+                    return;
+
+                }
+
+
+                const amount =
+                    Number(newAmount);
+
+
+                if (
+                    !amount ||
+                    amount <= 0
+                ) {
+
+                    alert(
+                        "Please enter a valid amount."
+                    );
+
+                    return;
+
+                }
+
+
+
+                const newCategory =
+                    prompt(
+                        "Enter category:",
+                        expense.category
+                    );
+
+
+                if (newCategory === null) {
+
+                    return;
+
+                }
+
+
+
+                const newDate =
+                    prompt(
+                        "Enter date (YYYY-MM-DD):",
+                        String(
+                            expense.expense_date
+                        ).substring(0, 10)
+                    );
+
+
+                if (newDate === null) {
+
+                    return;
+
+                }
+
+
+
+                const newDescription =
+                    prompt(
+                        "Enter description:",
+                        expense.description || ""
+                    );
+
+
+                if (newDescription === null) {
+
+                    return;
+
+                }
+
+
+
+                /* =================================
+                   UPDATE BACKEND
+                ================================= */
+
+                const updateResponse =
+                    await fetch(
+                        `/api/expenses/${expenseId}`,
+                        {
+                            method: "PUT",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                user_id:
+                                    Number(userId),
+
+                                amount:
+                                    amount,
+
+                                category:
+                                    newCategory,
+
+                                expense_date:
+                                    newDate,
+
+                                description:
+                                    newDescription
+
+                            })
+                        }
+                    );
+
+
+                const updateData =
+                    await updateResponse.json();
+
+
+                if (!updateResponse.ok) {
+
+                    throw new Error(
+                        updateData.message ||
+                        "Unable to update expense."
+                    );
+
+                }
+
+
+                alert(
+                    "Expense updated successfully!"
+                );
+
+
+                /* --------------------------------
+                   RELOAD HISTORY
+                --------------------------------- */
+
+                loadExpenses();
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "Edit error:",
+                    error
+                );
+
+
+                alert(
+                    error.message ||
+                    "Unable to update expense."
+                );
+
+            }
+
+        }
+
+
+
+        /* ========================================
+           DELETE EXPENSE
+        ======================================== */
+
+        async function deleteExpense(expenseId) {
+
+
+            const confirmDelete =
+                confirm(
+                    "Are you sure you want to delete this expense?"
+                );
+
+
+            if (!confirmDelete) {
+
+                return;
+
+            }
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        `/api/expenses/${expenseId}?user_id=${userId}`,
+                        {
+                            method: "DELETE"
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "Unable to delete expense."
+                    );
+
+                }
+
+
+                alert(
+                    "Expense deleted successfully!"
+                );
+
+
+                /* --------------------------------
+                   RELOAD HISTORY
+                --------------------------------- */
+
+                loadExpenses();
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "Delete error:",
+                    error
+                );
+
+
+                alert(
+                    error.message ||
+                    "Unable to delete expense."
+                );
+
+            }
+
+        }
+
+
+
+        /* ========================================
+           LOGOUT
+        ======================================== */
+
+        document
+            .getElementById("logoutLink")
+            .addEventListener(
+                "click",
+                function () {
+
+                    localStorage.removeItem(
+                        "userId"
+                    );
+
+                    localStorage.removeItem(
+                        "userName"
+                    );
+
+                    localStorage.removeItem(
+                        "userEmail"
+                    );
+
+                }
+            );
+
+
+
+        /* ========================================
+           START
+        ======================================== */
+
+        loadExpenses();
+
+
+    </script>
+
+
+</body>
+
+</html>

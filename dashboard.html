@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Student Expense Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+    <!-- =========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                ₹
+            </div>
+
+            <div>
+                <h2>Expense</h2>
+                <span>Manager</span>
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="dashboard.html" class="active">
+                📊 Dashboard
+            </a>
+
+            <a href="add_expenses.html">
+                ➕ Add Expense
+            </a>
+
+            <a href="expenses.html">
+                📋 Expense History
+            </a>
+
+            <a href="contact.html">
+                ✉️ Contact Us
+            </a>
+
+        </nav>
+
+
+        <!-- LOGOUT -->
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html" id="logoutLink">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="dashboard-main">
+
+
+        <!-- =====================================
+             HEADER
+        ====================================== -->
+
+        <div class="dashboard-header">
+
+            <div>
+
+                <p>
+                    Student Expense Management
+                </p>
+
+                <h1>
+                    Dashboard
+                </h1>
+
+                <span>
+                    Welcome back! Here's your financial overview.
+                </span>
+
+            </div>
+
+
+            <a href="add_expenses.html" class="dashboard-add-btn">
+                + Add Expense
+            </a>
+
+        </div>
+
+
+
+        <!-- =====================================
+             SUMMARY CARDS
+        ====================================== -->
+
+        <div class="dashboard-cards">
+
+
+            <!-- TOTAL EXPENSES -->
+
+            <div class="dashboard-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon blue">
+                        ₹
+                    </div>
+
+                    <span class="card-label">
+                        TOTAL EXPENSES
+                    </span>
+
+                </div>
+
+                <h2 id="totalExpenses">
+                    ₹0
+                </h2>
+
+                <p>
+                    Total spending recorded
+                </p>
+
+            </div>
+
+
+
+            <!-- THIS MONTH -->
+
+            <div class="dashboard-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon green">
+                        📅
+                    </div>
+
+                    <span class="card-label">
+                        THIS MONTH
+                    </span>
+
+                </div>
+
+                <h2 id="monthlyExpenses">
+                    ₹0
+                </h2>
+
+                <p class="positive">
+                    Monthly spending
+                </p>
+
+            </div>
+
+
+
+            <!-- TRANSACTIONS -->
+
+            <div class="dashboard-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon purple">
+                        📋
+                    </div>
+
+                    <span class="card-label">
+                        TRANSACTIONS
+                    </span>
+
+                </div>
+
+                <h2 id="transactionCount">
+                    0
+                </h2>
+
+                <p>
+                    Expenses recorded
+                </p>
+
+            </div>
+
+
+
+            <!-- TOP CATEGORY -->
+
+            <div class="dashboard-card">
+
+                <div class="card-top">
+
+                    <div class="card-icon orange">
+                        🍔
+                    </div>
+
+                    <span class="card-label">
+                        TOP CATEGORY
+                    </span>
+
+                </div>
+
+                <h2 id="topCategory">
+                    None
+                </h2>
+
+                <p>
+                    Highest spending category
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             TWO COLUMN SECTION
+        ====================================== -->
+
+        <div class="dashboard-grid">
+
+
+            <!-- =================================
+                 RECENT EXPENSES
+            ================================== -->
+
+            <div class="dashboard-box">
+
+                <div class="box-header">
+
+                    <div>
+
+                        <h2>
+                            Recent Expenses
+                        </h2>
+
+                        <p>
+                            Your latest transactions
+                        </p>
+
+                    </div>
+
+
+                    <a href="expenses.html">
+                        View All
+                    </a>
+
+                </div>
+
+
+                <!-- Dynamic expenses -->
+
+                <div id="recentExpenses">
+
+                    <p>
+                        Loading expenses...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 SPENDING OVERVIEW
+            ================================== -->
+
+            <div class="dashboard-box">
+
+                <div class="box-header">
+
+                    <div>
+
+                        <h2>
+                            Spending Overview
+                        </h2>
+
+                        <p>
+                            Expense distribution
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Dynamic spending -->
+
+                <div id="spendingOverview">
+
+                    <p>
+                        Loading spending overview...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             QUICK ACTIONS
+        ====================================== -->
+
+        <div class="quick-actions">
+
+            <h2>
+                Quick Actions
+            </h2>
+
+
+            <div class="quick-action-grid">
+
+
+                <!-- ADD EXPENSE -->
+
+                <a href="add_expenses.html">
+
+                    <span>
+                        ➕
+                    </span>
+
+                    <strong>
+                        Add Expense
+                    </strong>
+
+                    <small>
+                        Record a new expense
+                    </small>
+
+                </a>
+
+
+
+                <!-- VIEW HISTORY -->
+
+                <a href="expenses.html">
+
+                    <span>
+                        📋
+                    </span>
+
+                    <strong>
+                        View History
+                    </strong>
+
+                    <small>
+                        Check all transactions
+                    </small>
+
+                </a>
+
+
+
+                <!-- CONTACT -->
+
+                <a href="contact.html">
+
+                    <span>
+                        ✉️
+                    </span>
+
+                    <strong>
+                        Contact Us
+                    </strong>
+
+                    <small>
+                        Need help?
+                    </small>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
+
+        <footer class="dashboard-footer">
+
+            © 2026 Student Expense Management System
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- =========================================
+         DASHBOARD JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        /* ========================================
+           GET LOGGED-IN USER
+        ======================================== */
+
+        const userId = localStorage.getItem("userId");
+
+
+        if (!userId) {
+
+            alert("Please login first.");
+
+            window.location.href = "index.html";
+
+        }
+
+
+
+        /* ========================================
+           FORMAT MONEY
+        ======================================== */
+
+        function formatMoney(amount) {
+
+            return "₹" + Number(amount || 0).toLocaleString(
+                "en-IN",
+                {
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 2
+                }
+            );
+
+        }
+
+
+
+        /* ========================================
+           FORMAT DATE
+        ======================================== */
+
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+
+                return "";
+
+            }
+
+
+            const dateString =
+                String(dateValue).substring(0, 10);
+
+
+            const parts =
+                dateString.split("-");
+
+
+            if (parts.length !== 3) {
+
+                return dateValue;
+
+            }
+
+
+            const year =
+                Number(parts[0]);
+
+            const month =
+                Number(parts[1]);
+
+            const day =
+                Number(parts[2]);
+
+
+            const date =
+                new Date(
+                    year,
+                    month - 1,
+                    day
+                );
+
+
+            return date.toLocaleDateString(
+                "en-IN",
+                {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                }
+            );
+
+        }
+
+
+
+        /* ========================================
+           CATEGORY ICON
+        ======================================== */
+
+        function getCategoryIcon(category) {
+
+            const name =
+                String(category || "").toLowerCase();
+
+
+            if (name.includes("food")) {
+
+                return "🍔";
+
+            }
+
+
+            if (name.includes("travel")) {
+
+                return "🚌";
+
+            }
+
+
+            if (name.includes("education")) {
+
+                return "📚";
+
+            }
+
+
+            if (name.includes("shopping")) {
+
+                return "🛍️";
+
+            }
+
+
+            if (name.includes("entertainment")) {
+
+                return "🎬";
+
+            }
+
+
+            if (
+                name.includes("medical") ||
+                name.includes("health")
+            ) {
+
+                return "💊";
+
+            }
+
+
+            if (name.includes("bill")) {
+
+                return "🧾";
+
+            }
+
+
+            if (name.includes("rent")) {
+
+                return "🏠";
+
+            }
+
+
+            return "💰";
+
+        }
+
+
+
+        /* ========================================
+           ESCAPE HTML
+        ======================================== */
+
+        function escapeHtml(value) {
+
+            if (
+                value === null ||
+                value === undefined
+            ) {
+
+                return "";
+
+            }
+
+
+            return String(value)
+
+                .replace(/&/g, "&amp;")
+
+                .replace(/</g, "&lt;")
+
+                .replace(/>/g, "&gt;")
+
+                .replace(/"/g, "&quot;")
+
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+
+        /* ========================================
+           LOAD DASHBOARD
+        ======================================== */
+
+        async function loadDashboard() {
+
+            try {
+
+
+                console.log(
+                    "Loading dashboard for user:",
+                    userId
+                );
+
+
+                /* --------------------------------
+                   CALL BACKEND
+                --------------------------------- */
+
+                const response = await fetch(
+                    `/api/dashboard/${userId}`
+                );
+
+
+                const data =
+                    await response.json();
+
+
+                console.log(
+                    "Dashboard API response:",
+                    data
+                );
+
+
+                /* --------------------------------
+                   CHECK RESPONSE
+                --------------------------------- */
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.message ||
+                        "Failed to load dashboard."
+                    );
+
+                }
+
+
+
+                /* =================================
+                   SUMMARY CARDS
+                ================================= */
+
+
+                document.getElementById(
+                    "totalExpenses"
+                ).textContent =
+                    formatMoney(
+                        data.totalExpenses
+                    );
+
+
+
+                document.getElementById(
+                    "monthlyExpenses"
+                ).textContent =
+                    formatMoney(
+                        data.monthlyExpenses
+                    );
+
+
+
+                document.getElementById(
+                    "transactionCount"
+                ).textContent =
+                    data.transactionCount;
+
+
+
+                document.getElementById(
+                    "topCategory"
+                ).textContent =
+                    data.topCategory || "None";
+
+
+
+                /* =================================
+                   RECENT EXPENSES
+                ================================= */
+
+                const recentContainer =
+                    document.getElementById(
+                        "recentExpenses"
+                    );
+
+
+                recentContainer.innerHTML = "";
+
+
+                if (
+                    !data.recentExpenses ||
+                    data.recentExpenses.length === 0
+                ) {
+
+                    recentContainer.innerHTML = `
+                        <p>
+                            No expenses added yet.
+                        </p>
+                    `;
+
+                } else {
+
+
+                    data.recentExpenses.forEach(
+                        function (expense) {
+
+
+                            const row =
+                                document.createElement(
+                                    "div"
+                                );
+
+
+                            row.className =
+                                "expense-row";
+
+
+                            /*
+                             * Category
+                             */
+
+                            const category =
+                                escapeHtml(
+                                    expense.category ||
+                                    "Other"
+                                );
+
+
+                            /*
+                             * Description
+                             *
+                             * If description exists:
+                             *     Lunch
+                             *
+                             * If description is empty:
+                             *     food
+                             */
+
+                            const title =
+                                expense.description &&
+                                String(
+                                    expense.description
+                                ).trim() !== ""
+
+                                    ? escapeHtml(
+                                        expense.description
+                                      )
+
+                                    : category;
+
+
+
+                            /* --------------------------------
+                               IMPORTANT:
+                               No minus sign here.
+                               -------------------------------- */
+
+                            row.innerHTML = `
+
+                                <div class="expense-category">
+
+                                    ${getCategoryIcon(
+                                        expense.category
+                                    )}
+
+                                </div>
+
+
+                                <div class="expense-details">
+
+                                    <strong>
+                                        ${title}
+                                    </strong>
+
+                                    <span>
+                                        ${category}
+                                        •
+                                        ${formatDate(
+                                            expense.expense_date
+                                        )}
+                                    </span>
+
+                                </div>
+
+
+                                <strong class="expense-amount">
+
+                                    ${formatMoney(
+                                        expense.amount
+                                    )}
+
+                                </strong>
+
+                            `;
+
+
+                            recentContainer.appendChild(
+                                row
+                            );
+
+
+                        }
+                    );
+
+                }
+
+
+
+                /* =================================
+                   SPENDING OVERVIEW
+                ================================= */
+
+                const spendingContainer =
+                    document.getElementById(
+                        "spendingOverview"
+                    );
+
+
+                spendingContainer.innerHTML = "";
+
+
+                if (
+                    !data.categoryTotals ||
+                    data.categoryTotals.length === 0
+                ) {
+
+                    spendingContainer.innerHTML = `
+                        <p>
+                            No spending data available.
+                        </p>
+                    `;
+
+                } else {
+
+
+                    const total =
+                        Number(
+                            data.totalExpenses || 0
+                        );
+
+
+
+                    data.categoryTotals.forEach(
+                        function (item) {
+
+
+                            const categoryAmount =
+                                Number(
+                                    item.total || 0
+                                );
+
+
+                            let percentage = 0;
+
+
+                            if (total > 0) {
+
+                                percentage =
+                                    (
+                                        categoryAmount /
+                                        total
+                                    ) * 100;
+
+                            }
+
+
+                            percentage =
+                                Math.max(
+                                    0,
+                                    Math.min(
+                                        100,
+                                        percentage
+                                    )
+                                );
+
+
+
+                            const budgetItem =
+                                document.createElement(
+                                    "div"
+                                );
+
+
+                            budgetItem.className =
+                                "budget-item";
+
+
+                            const category =
+                                escapeHtml(
+                                    item.category ||
+                                    "Other"
+                                );
+
+
+                            budgetItem.innerHTML = `
+
+                                <div class="budget-header">
+
+                                    <span>
+
+                                        ${getCategoryIcon(
+                                            item.category
+                                        )}
+
+                                        ${category}
+
+                                    </span>
+
+
+                                    <strong>
+
+                                        ${formatMoney(
+                                            categoryAmount
+                                        )}
+
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="progress">
+
+                                    <div
+                                        class="progress-bar"
+                                        style="width: ${percentage}%;">
+                                    </div>
+
+                                </div>
+
+                            `;
+
+
+                            spendingContainer.appendChild(
+                                budgetItem
+                            );
+
+
+                        }
+                    );
+
+                }
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "Dashboard error:",
+                    error
+                );
+
+
+                document.getElementById(
+                    "totalExpenses"
+                ).textContent = "₹0";
+
+
+                document.getElementById(
+                    "monthlyExpenses"
+                ).textContent = "₹0";
+
+
+                document.getElementById(
+                    "transactionCount"
+                ).textContent = "0";
+
+
+                document.getElementById(
+                    "topCategory"
+                ).textContent = "None";
+
+
+                document.getElementById(
+                    "recentExpenses"
+                ).innerHTML = `
+
+                    <p>
+                        Unable to load expenses.
+                        Please make sure the server is running.
+                    </p>
+
+                `;
+
+
+                document.getElementById(
+                    "spendingOverview"
+                ).innerHTML = `
+
+                    <p>
+                        Unable to load spending data.
+                    </p>
+
+                `;
+
+            }
+
+        }
+
+
+
+        /* ========================================
+           LOGOUT
+        ======================================== */
+
+        document
+            .getElementById("logoutLink")
+            .addEventListener(
+                "click",
+                function () {
+
+                    localStorage.removeItem(
+                        "userId"
+                    );
+
+                    localStorage.removeItem(
+                        "userName"
+                    );
+
+                    localStorage.removeItem(
+                        "userEmail"
+                    );
+
+                }
+            );
+
+
+
+        /* ========================================
+           START DASHBOARD
+        ======================================== */
+
+        loadDashboard();
+
+
+    </script>
+
+
+</body>
+
+</html>

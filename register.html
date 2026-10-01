@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Student Expense Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="register-page">
+
+    <div class="register-container">
+
+        <!-- LEFT SIDE -->
+        <div class="register-left">
+
+            <div class="register-brand">
+
+                <div class="register-logo">
+                    ₹
+                </div>
+
+                <div>
+                    <h2>Student Expense</h2>
+                    <span>Manager</span>
+                </div>
+
+            </div>
+
+            <div class="register-content">
+
+                <div class="register-icon">
+                    👤
+                </div>
+
+                <h1>
+                    Start Managing Your Expenses
+                </h1>
+
+                <p>
+                    Create your account and take control
+                    of your student expenses. Track,
+                    manage and understand your spending.
+                </p>
+
+                <div class="register-features">
+
+                    <div>
+                        <span>✓</span>
+                        Track your daily expenses
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        View your expense history
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        Get smart expense suggestions
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="register-copyright">
+                © 2026 Student Expense Management System
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="register-right">
+
+            <div class="register-box">
+
+                <div class="register-heading">
+
+                    <h1>
+                        Create Account
+                    </h1>
+
+                    <p>
+                        Create your Student Expense Manager account
+                    </p>
+
+                </div>
+
+
+                <!-- REGISTRATION FORM -->
+                <form id="registerForm">
+
+                    <!-- FULL NAME -->
+                    <div class="register-form-group">
+
+                        <label for="fullname">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullname"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="register-form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PHONE -->
+                    <div class="register-form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter your phone number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+                    <div class="register-form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create a password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+                    <div class="register-form-group">
+
+                        <label for="confirm-password">
+                            Confirm Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            placeholder="Confirm your password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- TERMS -->
+                    <div class="register-terms">
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                id="terms"
+                                required
+                            >
+
+                            I agree to the
+                            <a href="#">
+                                Terms & Conditions
+                            </a>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- BUTTON -->
+                    <button
+                        type="submit"
+                        class="register-button"
+                    >
+                        Create Account →
+                    </button>
+
+                </form>
+
+
+                <!-- LOGIN -->
+                <div class="register-login">
+
+                    Already have an account?
+
+                    <a href="index.html">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- REGISTRATION JAVASCRIPT -->
+    <script>
+
+        document
+            .getElementById("registerForm")
+            .addEventListener("submit", async function (event) {
+
+                // Prevent normal form submission
+                event.preventDefault();
+
+                // Get form values
+                const full_name =
+                    document.getElementById("fullname").value.trim();
+
+                const email =
+                    document.getElementById("email").value.trim();
+
+                const phone =
+                    document.getElementById("phone").value.trim();
+
+                const password =
+                    document.getElementById("password").value;
+
+                const confirmPassword =
+                    document.getElementById("confirm-password").value;
+
+
+                // Check password
+                if (password !== confirmPassword) {
+
+                    alert("Passwords do not match!");
+
+                    return;
+                }
+
+
+                // Check password length
+                if (password.length < 6) {
+
+                    alert("Password must be at least 6 characters long.");
+
+                    return;
+                }
+
+
+                try {
+
+                    // Send registration data to Node.js backend
+                    const response = await fetch("/api/register", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            full_name: full_name,
+                            email: email,
+                            phone: phone,
+                            password: password
+
+                        })
+
+                    });
+
+
+                    // Convert response to JSON
+                    const data = await response.json();
+
+
+                    // Registration successful
+                    if (response.ok) {
+
+                        alert("Registration successful!");
+
+                        // Redirect to login page
+                        window.location.href = "index.html";
+
+                    }
+
+                    // Registration failed
+                    else {
+
+                        alert(
+                            data.message ||
+                            "Registration failed. Please try again."
+                        );
+
+                    }
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "Registration error:",
+                        error
+                    );
+
+                    alert(
+                        "Unable to connect to the server. " +
+                        "Make sure the Node.js server is running."
+                    );
+
+                }
+
+            });
+
+    </script>
+
+</body>
+
+</html>
